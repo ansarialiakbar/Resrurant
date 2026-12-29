@@ -1,8 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Search, X, RotateCcw } from "lucide-react";
+import {
+  DEMO_THEME_CHANGE_EVENT,
+  getDemoThemeById,
+  getStoredDemoTheme,
+  type DemoThemePreset,
+} from "@/config/demo-themes";
 import { menuCategories, menuItems } from "@/data/menu";
 import type { DietaryType, MenuCategoryId } from "@/types/restaurant";
 import { cn } from "@/lib/utils";
@@ -16,6 +22,43 @@ export function MenuSection() {
     useState<MenuCategoryId>("all");
   const [dietaryFilter, setDietaryFilter] = useState<"all" | DietaryType>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const autoAppliedVegRef = useRef(false);
+
+  // Gently sync the menu filter when the demo Pure-Veg preset is active
+  useEffect(() => {
+    const syncWithPreset = (preset: DemoThemePreset) => {
+      if (preset.forceVegOnly) {
+        autoAppliedVegRef.current = true;
+        setDietaryFilter("veg");
+        setSelectedCategory((prev) =>
+          prev === "non-vegetarian" ? "vegetarian" : prev
+        );
+      } else if (autoAppliedVegRef.current) {
+        autoAppliedVegRef.current = false;
+        setDietaryFilter("all");
+        setSelectedCategory((prev) =>
+          prev === "vegetarian" ? "all" : prev
+        );
+      }
+    };
+
+    const initialPreset = getDemoThemeById(getStoredDemoTheme());
+    if (initialPreset.forceVegOnly) {
+      syncWithPreset(initialPreset);
+    }
+
+    const handleThemeChange = (event: Event) => {
+      const customEvent = event as CustomEvent<DemoThemePreset>;
+      if (customEvent.detail) {
+        syncWithPreset(customEvent.detail);
+      }
+    };
+
+    window.addEventListener(DEMO_THEME_CHANGE_EVENT, handleThemeChange);
+    return () => {
+      window.removeEventListener(DEMO_THEME_CHANGE_EVENT, handleThemeChange);
+    };
+  }, []);
 
   const handleCategorySelect = (id: MenuCategoryId) => {
     setSelectedCategory(id);
@@ -29,6 +72,7 @@ export function MenuSection() {
   };
 
   const handleDietaryToggle = (target: DietaryType) => {
+    autoAppliedVegRef.current = false;
     setDietaryFilter((prev) => {
       const next = prev === target ? "all" : target;
       if (
@@ -42,6 +86,7 @@ export function MenuSection() {
   };
 
   const resetFilters = () => {
+    autoAppliedVegRef.current = false;
     setSelectedCategory("all");
     setDietaryFilter("all");
     setSearchQuery("");

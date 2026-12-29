@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { restaurantConfig } from "@/config/restaurant.config";
+import { ENABLE_DEMO_SWITCHER } from "@/config/demo-themes";
+import { DemoThemeSwitcher } from "@/components/shared/DemoThemeSwitcher";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -57,27 +59,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { colors } = restaurantConfig;
-
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
       <body
         suppressHydrationWarning
-        style={
-          {
-            "--brand-bg": colors.background,
-            "--brand-surface": colors.surface,
-            "--brand-surface-elevated": colors.surfaceElevated,
-            "--brand-fg": colors.foreground,
-            "--brand-muted": colors.muted,
-            "--brand-accent": colors.accent,
-            "--brand-accent-hover": colors.accentHover,
-            "--brand-border": colors.border,
-          } as React.CSSProperties
-        }
         className="min-h-screen bg-background text-foreground antialiased"
       >
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <MotionConfig reducedMotion="user">
+          {children}
+          {ENABLE_DEMO_SWITCHER && <DemoThemeSwitcher />}
+        </MotionConfig>
       </body>
     </html>
   );

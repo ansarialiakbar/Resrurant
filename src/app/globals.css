@@ -26,6 +26,29 @@
   --brand-border: rgba(244, 239, 230, 0.12);
 }
 
+/* Demo-only preset overrides (applied via `data-theme` on `<html>`) */
+[data-theme="pure-veg"] {
+  --brand-bg: #0e1a14;
+  --brand-surface: #14241c;
+  --brand-surface-elevated: #1c3126;
+  --brand-fg: #f5f1e8;
+  --brand-muted: #b3c1b7;
+  --brand-accent: #c8a458;
+  --brand-accent-hover: #d8b970;
+  --brand-border: rgba(245, 241, 232, 0.13);
+}
+
+[data-theme="cafe"] {
+  --brand-bg: #1b1410;
+  --brand-surface: #251c16;
+  --brand-surface-elevated: #31251e;
+  --brand-fg: #f4ece2;
+  --brand-muted: #c2b0a0;
+  --brand-accent: #c97852;
+  --brand-accent-hover: #d98c66;
+  --brand-border: rgba(244, 236, 226, 0.13);
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--brand-bg);
@@ -39,11 +62,18 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.45s ease, color 0.35s ease;
+}
+
+section,
+header,
+footer {
+  transition: background-color 0.45s ease, border-color 0.35s ease;
 }
 
 ::selection {
-  background-color: rgba(201, 154, 78, 0.35);
-  color: #f4efe6;
+  background-color: color-mix(in srgb, var(--brand-accent) 35%, transparent);
+  color: var(--brand-fg);
 }
 
 /* Subtle custom scrollbar */
@@ -53,7 +83,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #11100e;
+  background: var(--brand-bg);
 }
 
 ::-webkit-scrollbar-thumb {

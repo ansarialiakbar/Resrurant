@@ -1,0 +1,68 @@
+import type { GalleryItem } from "@/types/restaurant";
+
+export const galleryItems: GalleryItem[] = [
+  {
+    id: "gal-spread",
+    src: "/images/hero-dining.jpg",
+    alt: "Candlelit signature dining spread with copper bowls, saffron biryani, and warm butter naan",
+    title: "The Evening Table",
+    category: "Dining",
+    aspect: "wide",
+  },
+  {
+    id: "gal-interior",
+    src: "/images/about-interior.jpg",
+    alt: "Deep charcoal dining room with hammered antique brass pendant lamps and walnut tables",
+    title: "Main Dining Salon",
+    category: "Interiors",
+    aspect: "tall",
+  },
+  {
+    id: "gal-bar",
+    src: "/images/gallery-bar.jpg",
+    alt: "Botanical mocktail and cocktail bar glowing with warm amber backlit shelves",
+    title: "The Botanical Bar",
+    category: "Interiors",
+    aspect: "square",
+  },
+  {
+    id: "gal-biryani",
+    src: "/images/dish-hyderabadi-biryani.jpg",
+    alt: "Royal Hyderabadi dum biryani steaming inside a hammered copper handi",
+    title: "Sealed Dum Biryani",
+    category: "Food",
+    aspect: "square",
+  },
+  {
+    id: "gal-family",
+    src: "/images/gallery-family.jpg",
+    alt: "Warmly lit family dining booth with shared Indian feast and brass lanterns",
+    title: "Family Gatherings",
+    category: "Dining",
+    aspect: "wide",
+  },
+  {
+    id: "gal-chef",
+    src: "/images/dish-signature-starter.jpg",
+    alt: "Executive chef delicately garnishing a signature plated dish with saffron threads",
+    title: "The Chef’s Pass",
+    category: "Occasions",
+    aspect: "square",
+  },
+  {
+    id: "gal-lotus",
+    src: "/images/dish-crispy-lotus.jpg",
+    alt: "Golden crispy honey chilli lotus stem garnished with sesame and scallions",
+    title: "Crispy Lotus Stem",
+    category: "Food",
+    aspect: "square",
+  },
+  {
+    id: "gal-dessert",
+    src: "/images/dish-gulab-jamun.jpg",
+    alt: "Warm gulab jamun over reduced rabri with pistachio crumble and gold leaf",
+    title: "Artisan Mithai Finale",
+    category: "Food",
+    aspect: "square",
+  },
+];

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="10" fill="#11100E" />
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#C99A4E" stroke-width="2" stroke-opacity="0.85" />
+  <text
+    x="50%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="#C99A4E"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="22"
+    font-weight="600"
+    letter-spacing="1"
+  >S&amp;E</text>
+</svg>
